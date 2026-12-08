@@ -124,9 +124,9 @@
 
   .hero-banner{
     height:220px;
-    max-width:clamp(320px,94vw,var(--max));
     width:100%;
-    margin:0 auto;
+    max-width:none;
+    margin:0;
     position:relative;
     overflow:hidden;
     background:
@@ -493,11 +493,16 @@
   .view-all:hover{ color: var(--accent); }
 
   /* ---------- RAY.TRACE ---------- */
-  #raytrace{ padding: 0; }
+  /* Float between sections: no divider lines; keep jelly sized neat, not oversized. */
+  section:has(+ #raytrace){ border-bottom: none; }
+  #raytrace{
+    padding: 0;
+    border-bottom: none;
+  }
   #raytrace-slot{
     width: 100%;
-    height: clamp(156px, 15.7vw, 208px);
-    background: var(--bg);
+    height: clamp(168px, 17vw, 220px);
+    background: transparent;
     overflow: hidden;
     position: relative;
     border-radius: 0;
