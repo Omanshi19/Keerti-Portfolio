@@ -492,16 +492,16 @@
   }
   .view-all:hover{ color: var(--accent); }
 
-  /* ---------- GITHUB ---------- */
-  .gh-chart{
+  /* ---------- RAY.TRACE ---------- */
+  #raytrace{ padding: 0; }
+  #raytrace-slot{
     width: 100%;
-    border-radius: 8px;
-    display: block;
-}
-  .gh-user{
-    font-family:'JetBrains Mono',monospace; font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+    height: clamp(156px, 15.7vw, 208px);
+    background: var(--bg);
+    overflow: hidden;
+    position: relative;
+    border-radius: 0;
   }
-  .gh-user .placeholder{ color: #39d353; }
 
   /* ---------- STACK MARQUEE ---------- */
   .marquee{
@@ -1146,13 +1146,9 @@
   </div>
 </section>
 
-<!-- ================= GITHUB ================= -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">github contributions</div>
-    <div class="gh-user">@<a href="https://github.com/kvijay0611" target="_blank" rel="noopener" style="color:#39d353;">kvijay0611</a></div>
-    <img class="gh-chart" src="https://ghchart.rshah.org/39d353/kvijay0611" alt="kvijay0611's GitHub contribution graph">
-  </div>
+<!-- ================= RAY.TRACE ================= -->
+<section id="raytrace">
+  <div id="raytrace-slot"></div>
 </section>
 
 <!-- ================= STACK MARQUEE ================= -->
@@ -1426,6 +1422,15 @@
     measureMarquee();
     requestAnimationFrame(animateMarquee);
   });
+</script>
+
+<script type="module">
+  import { mountRayTrace } from './raytrace-hero.js'
+  mountRayTrace(document.getElementById('raytrace-slot'), {
+    creature: 'jelly',
+    cycle: true,
+    interactive: true,
+  })
 </script>
 
 </body>
